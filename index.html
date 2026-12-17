@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Happy Christmas — 3D Starry Christmas Eve Village</title>
+  <meta name="description" content="An interactive 3D starry Christmas Eve village with Northern Lights, Santa's sleigh, glowing tree, wrapped gifts, snow-capped mountains, frozen pond, fireworks, and polyphonic carols." />
+  <meta name="theme-color" content="#050b18" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Happy Christmas" />
+  <meta property="og:description" content="Explore a snowy 3D Christmas Eve village under the Northern Lights and stars." />
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Smooth Preloader Curtain -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__star">✦</div>
+      <p class="preloader__text">Lighting the Christmas Village...</p>
+    </div>
+  </div>
+
+  <!-- Full-screen 3D WebGL Canvas -->
+  <canvas id="christmas-canvas" aria-label="Interactive 3D Christmas Eve Village"></canvas>
+
+  <!-- Twinkling String Lights across the top edge -->
+  <div class="string-lights" id="string-lights" aria-hidden="true"></div>
+
+  <!-- Non-blocking Hero Overlay -->
+  <header class="hero-overlay" id="hero-overlay">
+    <div class="wreath-badge" aria-hidden="true">
+      <svg viewBox="0 0 80 80" class="wreath-svg">
+        <circle cx="40" cy="40" r="24" fill="none" stroke="#1e6b43" stroke-width="11" stroke-dasharray="6 3" />
+        <circle cx="40" cy="40" r="24" fill="none" stroke="#2d8c59" stroke-width="7" stroke-dasharray="4 6" />
+        <circle cx="22" cy="24" r="3" fill="#e63946" />
+        <circle cx="58" cy="24" r="3" fill="#e63946" />
+        <circle cx="17" cy="44" r="2.8" fill="#e63946" />
+        <circle cx="63" cy="44" r="2.8" fill="#e63946" />
+        <circle cx="27" cy="60" r="3" fill="#ffd166" />
+        <circle cx="53" cy="60" r="3" fill="#ffd166" />
+        <path d="M40 58 L28 69 L35 63 L40 60 L45 63 L52 69 Z" fill="#d62839" />
+        <path d="M40 58 C31 50, 24 55, 31 61 Z" fill="#e63946" />
+        <path d="M40 58 C49 50, 56 55, 49 61 Z" fill="#e63946" />
+        <circle cx="40" cy="58" r="3.5" fill="#ffd166" />
+      </svg>
+    </div>
+
+    <h1 class="hero-title">Happy Christmas</h1>
+    <p class="hero-subtitle">Starry Eve in the Snowy Village</p>
+  </header>
+
+  <!-- Subtle interactive status toast -->
+  <div class="interaction-toast" id="interaction-toast" aria-live="polite"></div>
+
+  <!-- Compact Floating Control Dock -->
+  <div class="dock-wrapper" id="dock-wrapper">
+    <nav class="control-dock" aria-label="Christmas scene controls">
+      <button type="button" class="dock-btn dock-btn--music" id="music-btn" aria-pressed="false">
+        <span class="dock-btn__icon" aria-hidden="true">♪</span>
+        <span id="music-label">Music: Off</span>
+      </button>
+
+      <button type="button" class="dock-btn" id="carol-btn" title="Switch Christmas carol">
+        <span class="dock-btn__icon" aria-hidden="true">♫</span>
+        <span id="carol-label">Merry Christmas</span>
+      </button>
+
+      <button type="button" class="dock-btn" id="view-btn" title="Cycle 3D camera views">
+        <span class="dock-btn__icon" aria-hidden="true">◎</span>
+        <span id="view-label">View: Village</span>
+      </button>
+
+      <button type="button" class="dock-btn" id="fireworks-btn">
+        <span class="dock-btn__icon" aria-hidden="true">✦</span>
+        <span>Fireworks</span>
+      </button>
+
+      <button type="button" class="dock-btn" id="lights-btn">
+        <span class="dock-btn__icon" aria-hidden="true">★</span>
+        <span id="lights-label">Lights: Classic</span>
+      </button>
+
+      <button type="button" class="dock-btn" id="snow-btn">
+        <span class="dock-btn__icon" aria-hidden="true">❄</span>
+        <span id="snow-label">Snow: Gentle</span>
+      </button>
+
+      <button type="button" class="dock-btn" id="quality-btn" title="Toggle post-processing bloom">
+        <span class="dock-btn__icon" aria-hidden="true">◈</span>
+        <span id="quality-label">Quality: Bloom</span>
+      </button>
+
+      <button type="button" class="dock-btn" id="hide-ui-btn" title="Hide controls for Photo Mode">
+        <span class="dock-btn__icon" aria-hidden="true">◐</span>
+        <span>Photo Mode</span>
+      </button>
+    </nav>
+
+    <p class="scene-hint" id="scene-hint">
+      Drag to rotate 3D village · Scroll to zoom · Click tree, gifts, sleigh, or sky
+    </p>
+  </div>
+
+  <!-- Restore UI button when in Photo Mode -->
+  <button type="button" class="show-ui-btn" id="show-ui-btn" hidden>
+    Show Controls
+  </button>
+
+  <!-- Fallback message if WebGL fails -->
+  <div class="webgl-fallback" id="webgl-fallback" hidden>
+    <h2>Happy Christmas</h2>
+    <p>Please enable WebGL in your browser to view the 3D Christmas Eve village.</p>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
