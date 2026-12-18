@@ -244,6 +244,86 @@ body {
   transform: translateX(-50%) translateY(0);
 }
 
+/* Clear Gift Message Card */
+.gift-card {
+  position: fixed;
+  left: 50%;
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(10px);
+  width: min(90vw, 420px);
+  padding: 20px 24px 22px;
+  border-radius: 20px;
+  background: rgba(8, 18, 36, 0.9);
+  border: 1px solid rgba(245, 210, 122, 0.48);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 28px rgba(245, 210, 122, 0.16);
+  backdrop-filter: blur(16px);
+  text-align: center;
+  z-index: 22;
+  opacity: 0;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.gift-card:not([hidden]) {
+  display: block;
+}
+
+.gift-card.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.gift-card__close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ivory);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.gift-card__close:hover {
+  background: rgba(245, 210, 122, 0.2);
+  border-color: var(--gold);
+}
+
+.gift-card__badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(245, 210, 122, 0.14);
+  border: 1px solid rgba(245, 210, 122, 0.32);
+  color: var(--gold-bright);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gift-card__title {
+  margin: 4px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  line-height: 1.2;
+}
+
+.gift-card__message {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--ivory);
+}
+
 /* Bottom Floating Control Dock */
 .dock-wrapper {
   position: fixed;

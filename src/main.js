@@ -36,6 +36,10 @@ const qualityLabel = document.getElementById('quality-label');
 const hideUiBtn = document.getElementById('hide-ui-btn');
 const showUiBtn = document.getElementById('show-ui-btn');
 const sceneHintEl = document.getElementById('scene-hint');
+const giftCardEl = document.getElementById('gift-card');
+const giftCardTitleEl = document.getElementById('gift-card-title');
+const giftCardMessageEl = document.getElementById('gift-card-message');
+const giftCardCloseBtn = document.getElementById('gift-card-close');
 
 const isTouchDevice = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 const isMobileViewport = () => window.innerWidth < 768;
@@ -50,6 +54,28 @@ function showToast(msg) {
   clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => toastEl.classList.remove('is-visible'), 2500);
 }
+
+let giftCardTimer = null;
+function showGiftCard(title, message) {
+  giftCardTitleEl.textContent = title;
+  giftCardMessageEl.textContent = message;
+  giftCardEl.hidden = false;
+  requestAnimationFrame(() => giftCardEl.classList.add('is-visible'));
+  clearTimeout(giftCardTimer);
+  giftCardTimer = window.setTimeout(hideGiftCard, 7000);
+}
+
+function hideGiftCard() {
+  giftCardEl.classList.remove('is-visible');
+  clearTimeout(giftCardTimer);
+  window.setTimeout(() => {
+    if (!giftCardEl.classList.contains('is-visible')) {
+      giftCardEl.hidden = true;
+    }
+  }, 280);
+}
+
+giftCardCloseBtn.addEventListener('click', hideGiftCard);
 
 const LIGHT_MODES = [
   { name: 'Classic', colors: [0xff4d5a, 0xffd166, 0x3ddc97, 0x6ec6ff] },
@@ -351,9 +377,10 @@ renderer.domElement.addEventListener('pointerup', (e) => {
       music.chime(659.25 + Math.random() * 320, 0.9, 0.075);
       showToast('The Christmas tree shimmers with golden warmth!');
     } else if (type === 'gift') {
-      hit.userData.giftGroup.userData.bounce = 1.0;
+      const group = hit.userData.giftGroup;
+      group.userData.bounce = 1.0;
       music.chime(783.99, 0.75, 0.075);
-      showToast('Merry Christmas! Wrapped with joy!');
+      showGiftCard(group.userData.title, group.userData.message);
     } else if (type === 'sleigh') {
       for (let i = 0; i < 14; i++) emitSleighSpark(village.sleighSystem.position);
       music.chime(1046.5, 0.9, 0.08);

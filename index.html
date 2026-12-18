@@ -60,6 +60,14 @@
   <!-- Subtle interactive status toast -->
   <div class="interaction-toast" id="interaction-toast" aria-live="polite"></div>
 
+  <!-- Clear Present Message Card (shown when clicking a gift under the tree) -->
+  <aside class="gift-card" id="gift-card" role="dialog" aria-live="polite" aria-labelledby="gift-card-title" hidden>
+    <button type="button" class="gift-card__close" id="gift-card-close" aria-label="Close gift message">×</button>
+    <div class="gift-card__badge">🎁 Christmas Present</div>
+    <h2 class="gift-card__title" id="gift-card-title">Warm Hearth &amp; Joy</h2>
+    <p class="gift-card__message" id="gift-card-message"></p>
+  </aside>
+
   <!-- Compact Floating Control Dock -->
   <div class="dock-wrapper" id="dock-wrapper">
     <nav class="control-dock" aria-label="Christmas scene controls">

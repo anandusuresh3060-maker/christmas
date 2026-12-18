@@ -282,8 +282,8 @@ export function buildVillageScene(scene, lightModes) {
     interactiveTargets.push(orb);
   }
 
-  // Wrapped Gifts with Tags
-  function createGift(x, z, w, h, d, boxColor, ribbonColor, rotY = 0) {
+  // Wrapped Gifts with Tags & Custom Christmas Messages
+  function createGift(x, z, w, h, d, boxColor, ribbonColor, rotY = 0, baseY = 0.08, title = 'Christmas Gift', message = 'Merry Christmas!') {
     const g = new THREE.Group();
     const boxMat = new THREE.MeshStandardMaterial({ color: boxColor, roughness: 0.45 });
     const ribMat = new THREE.MeshStandardMaterial({
@@ -313,9 +313,9 @@ export function buildVillageScene(scene, lightModes) {
     tag.rotation.y = 0.4;
 
     g.add(body, r1, r2, bow, tag);
-    g.position.set(x, 0.08, z);
+    g.position.set(x, baseY, z);
     g.rotation.y = rotY;
-    g.userData = { baseY: 0.08, bounce: 0 };
+    g.userData = { baseY, bounce: 0, title, message };
 
     [body, r1, r2, bow, tag].forEach((m) => {
       m.userData = { interactiveType: 'gift', giftGroup: g };
@@ -326,12 +326,29 @@ export function buildVillageScene(scene, lightModes) {
     giftBoxes.push(g);
   }
 
-  createGift(1.75, 1.35, 0.88, 0.74, 0.88, 0xd62839, 0xffd166, 0.4);
-  createGift(-1.85, 1.15, 0.96, 0.62, 0.76, 0x1d7850, 0xffd166, -0.35);
-  createGift(0.42, 2.05, 0.72, 0.56, 0.72, 0x2c6fbb, 0xffffff, 0.8);
-  createGift(-0.95, -1.9, 0.92, 0.82, 0.82, 0xc93b42, 0xf7e199, 0.2);
-  createGift(1.52, -1.45, 0.76, 0.52, 0.76, 0xe8a838, 0xb8242e, -0.6);
-  createGift(-2.12, -0.65, 0.66, 0.66, 0.66, 0x8d3b72, 0xffd97d, 0.5);
+  // Inner & outer rings + stacked presents underneath the tree
+  const giftsConfig = [
+    [1.75, 1.35, 0.88, 0.74, 0.88, 0xd62839, 0xffd166, 0.4, 0.08, 'Warm Hearth & Joy', 'May your home be filled with laughter, warm cocoa, and the glow of Christmas candlelight.'],
+    [-1.85, 1.15, 0.96, 0.62, 0.76, 0x1d7850, 0xffd166, -0.35, 0.08, 'Evergreen Peace', 'Wishing you quiet peace, cozy winter evenings, and bright moments with everyone you love.'],
+    [0.42, 2.05, 0.72, 0.56, 0.72, 0x2c6fbb, 0xffffff, 0.8, 0.08, 'Starry Wonder', 'May the magic of this starry Christmas Eve bring hope and wonder into your heart.'],
+    [-0.95, -1.9, 0.92, 0.82, 0.82, 0xc93b42, 0xf7e199, 0.2, 0.08, 'Golden Memories', 'Here is to cherished traditions, familiar carols, and memories you will treasure all year.'],
+    [1.52, -1.45, 0.76, 0.52, 0.76, 0xe8a838, 0xb8242e, -0.6, 0.08, 'Bright Cheer', 'Sending you a pocketful of festive cheer and a sparkling Happy Christmas!'],
+    [-2.12, -0.65, 0.66, 0.66, 0.66, 0x8d3b72, 0xffd97d, 0.5, 0.08, 'Sugarplum Dreams', 'May your holiday season be sweet, restful, and full of pleasant surprises.'],
+    // Outer ring presents
+    [2.65, 0.35, 0.84, 0.58, 0.7, 0x1f6e58, 0xf4d35e, -0.25, 0.08, 'Winter Blessing', 'May kindness find you at every turn and warmth follow you into the new year.'],
+    [-2.68, 0.42, 0.74, 0.7, 0.74, 0xb52b38, 0xffffff, 0.62, 0.08, 'Cozy Comfort', 'Wrap up warm, slow down, and enjoy the simple magic of Christmas night.'],
+    [2.28, -0.78, 0.64, 0.46, 0.64, 0x3b6998, 0xffd166, 0.95, 0.08, 'Northern Lights', 'Look up at the winter sky — wishing you a season as bright as the Northern Lights.'],
+    [-0.68, 2.55, 0.86, 0.5, 0.68, 0xd94f4f, 0xffe8a3, -0.45, 0.08, 'Season of Love', 'Happy Christmas! Grateful for the warmth, friendship, and light you share.'],
+    [1.32, 2.48, 0.62, 0.44, 0.62, 0x7b3e6b, 0xfff0c2, 0.3, 0.08, 'Midnight Magic', 'Listen closely — Santa’s sleigh bells are ringing across the snowy rooftops!'],
+    [-1.95, -1.78, 0.78, 0.54, 0.72, 0x2e856e, 0xd62839, -0.75, 0.08, 'Fresh Snowfall', 'May your new year be as fresh, bright, and full of promise as newly fallen snow.'],
+    [0.25, -2.52, 0.82, 0.6, 0.7, 0xe09f3e, 0xffffff, 0.15, 0.08, 'Festive Harmony', 'Wishing you harmony at home, joy at your table, and peace in every day ahead.'],
+    // Stacked smaller gifts on top of larger boxes
+    [1.75, 1.35, 0.52, 0.42, 0.52, 0x2c6fbb, 0xffd166, -0.3, 0.82, 'A Little Extra Joy', 'Sometimes the smallest gifts under the tree hold the biggest smiles. Happy Christmas!'],
+    [-1.85, 1.15, 0.54, 0.44, 0.54, 0xd62839, 0xffffff, 0.55, 0.70, 'Ribboned Wish', 'Unwrap a moment of pure holiday magic — wishing you every happiness this Christmas!'],
+    [-0.95, -1.9, 0.5, 0.4, 0.5, 0x1d7850, 0xffe28a, -0.4, 0.90, 'Starlight Keepsake', 'May your Christmas shine with hope, warmth, and wonderful days to come.'],
+  ];
+
+  giftsConfig.forEach((cfg) => createGift(...cfg));
 
   // -------------------------------------------------------
   // 4. Cottages + Stepping-Stone Paths & Pathway Lanterns
